@@ -1,0 +1,5 @@
+# PrusaSlicer writes CRLF .ini files; keep them byte-for-byte
+*.ini -text
+*.sh text eol=lf
+*.ps1 text eol=crlf
+*.stl -text
