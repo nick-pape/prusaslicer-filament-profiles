@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install/update these filament profiles in PrusaSlicer (macOS / Linux / Git Bash).
+# Install/update these profiles (filament + printer) in PrusaSlicer (macOS / Linux / Git Bash).
 #
 #   ./sync.sh                  # auto-detect the PrusaSlicer data dir
 #   ./sync.sh /path/to/datadir # custom data dir
@@ -24,30 +24,37 @@ if [ -z "$datadir" ]; then
 fi
 [ -n "$datadir" ] && [ -d "$datadir" ] || { echo "PrusaSlicer data dir not found; run PrusaSlicer once or pass it as an argument" >&2; exit 1; }
 
-dest="$datadir/filament"
-manifest="$dest/.filament-profiles-manifest"
 run() { if [ -n "${DRY_RUN:-}" ]; then echo "would: $*"; else "$@"; fi; }
-run mkdir -p "$dest"
 
-added=0; updated=0; same=0; removed=0
-current=()
-for f in "$here"/filament/*.ini "$here"/hand-built/*.ini; do
-  name="$(basename "$f")"; current+=("$name")
-  if [ ! -e "$dest/$name" ]; then added=$((added+1))
-  elif cmp -s "$f" "$dest/$name"; then same=$((same+1)); continue
-  else updated=$((updated+1)); fi
-  run cp "$f" "$dest/$name"
-done
+# sync_folder <kind> <srcdir>... : copy <srcdir>/*.ini into $datadir/<kind>
+sync_folder() {
+  local kind="$1"; shift
+  local dest="$datadir/$kind" manifest="$datadir/$kind/.filament-profiles-manifest"
+  run mkdir -p "$dest"
+  local added=0 updated=0 same=0 removed=0 current=() f name
+  for src in "$@"; do
+    for f in "$here/$src"/*.ini; do
+      [ -e "$f" ] || continue
+      name="$(basename "$f")"; current+=("$name")
+      if [ ! -e "$dest/$name" ]; then added=$((added+1))
+      elif cmp -s "$f" "$dest/$name"; then same=$((same+1)); continue
+      else updated=$((updated+1)); fi
+      run cp "$f" "$dest/$name"
+    done
+  done
+  if [ -f "$manifest" ]; then
+    while IFS= read -r name; do
+      name="${name%$''}"
+      [ -n "$name" ] || continue
+      keep=0; for c in "${current[@]}"; do [ "$c" = "$name" ] && { keep=1; break; }; done
+      if [ $keep = 0 ] && [ -e "$dest/$name" ]; then run rm "$dest/$name"; removed=$((removed+1)); fi
+    done < "$manifest"
+  fi
+  [ -n "${DRY_RUN:-}" ] || printf '%s
+' "${current[@]}" | sort > "$manifest"
+  echo "PrusaSlicer $kind dir: $dest -- added $added, updated $updated, unchanged $same, removed $removed"
+}
 
-if [ -f "$manifest" ]; then
-  while IFS= read -r name; do
-    name="${name%$'\r'}"
-    [ -n "$name" ] || continue
-    keep=0; for c in "${current[@]}"; do [ "$c" = "$name" ] && { keep=1; break; }; done
-    if [ $keep = 0 ] && [ -e "$dest/$name" ]; then run rm "$dest/$name"; removed=$((removed+1)); fi
-  done < "$manifest"
-fi
-[ -n "${DRY_RUN:-}" ] || printf '%s\n' "${current[@]}" | sort > "$manifest"
-
-echo "PrusaSlicer filament dir: $dest"
-echo "added $added, updated $updated, unchanged $same, removed $removed. Restart PrusaSlicer to load them."
+sync_folder filament filament hand-built
+sync_folder printer printer
+echo "Restart PrusaSlicer to load them."

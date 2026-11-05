@@ -26,7 +26,7 @@ cd prusaslicer-filament-profiles
 ./sync.sh
 ```
 
-The sync copies `filament/` and `hand-built/` into PrusaSlicer's user filament folder (`%APPDATA%\PrusaSlicer\filament`, `~/Library/Application Support/PrusaSlicer/filament`, or `~/.config/PrusaSlicer/filament`). On later runs it updates changed files and removes profiles it installed that have since been deleted from the repo. It never touches profiles you made yourself. Use `-WhatIf` / `DRY_RUN=1` to preview.
+The sync copies `filament/` and `hand-built/` into PrusaSlicer's user filament folder, and `printer/` into its user printer folder (`%APPDATA%\PrusaSlicer\filament`, `~/Library/Application Support/PrusaSlicer/filament`, or `~/.config/PrusaSlicer/filament`). On later runs it updates changed files and removes profiles it installed that have since been deleted from the repo. It never touches profiles you made yourself. Use `-WhatIf` / `DRY_RUN=1` to preview.
 
 The profiles target the `MK4`, `MK4IS` and `MK4ISMMU3` printer models (plus MK3.9). The matching Prusa printer profiles must be installed via the Configuration Wizard.
 
@@ -58,8 +58,8 @@ The profiles target the `MK4`, `MK4IS` and `MK4ISMMU3` printer models (plus MK3.
 | Siraya Tech PEBA Air | | | Foaming PEBA. 250 °C, extrusion multiplier 0.75 ("medium foam"); notes include Siraya's temp → hardness → flow table. |
 | YXPOLYER PC-CF | | ✓ | 270–275 °C, bed 105 °C. Glue stick on satin/textured PEI. |
 | Fused Materials PVA | ✓ | | Water-soluble support. **Pair with PLA only** on a single-nozzle MMU3. |
-| Elegoo PET-CF *(hand-built)* | ✓ | ✓ | Tuned for strength (280 °C, extrusion multiplier 1.03, low fan). Also MK4S variants. |
-| Gizmo Dorks HIPS *(hand-built)* | ✓ | | Limonene-soluble support for PET-CF (load in MMU slot 5 for Prusa's SOLUBLE print profiles). |
+| Elegoo PET-CF *(hand-built)* | ✓ | ✓ | Tuned for strength (280 °C, extrusion multiplier 1.03, low fan). Also MK4S variants. The 0.6 variants are tuned for MMU3 + HIPS soluble interface: 265 °C, 8 mm³/s, extrusion multiplier 1.0. |
+| Gizmo Dorks HIPS *(hand-built)* | ✓ | | Limonene-soluble support for PET-CF (load in MMU slot 5 for Prusa's SOLUBLE print profiles). 0.6 variants run at 245 °C, 20 °C below PET-CF. |
 | Prusament PLA / PLA Blend / PETG / PC Blend | ✓ | | One profile per color: thin children of the official presets with only color and price changed. |
 
 **MMU3:** flexible filaments and CF polycarbonate are excluded (`! single_extruder_multi_material`), following Prusa. Everything else, including CF PET and PVA, is allowed on the MMU3, which Prusa's generic presets for those materials don't do.
@@ -80,6 +80,7 @@ The profiles target the `MK4`, `MK4IS` and `MK4ISMMU3` printer models (plus MK3.
   - `compatible_printers_condition` is written explicitly, so each variant only appears for its own nozzle.
   - Run `python gen.py` for a dry-run summary, or `python gen.py --write` to regenerate.
 - **`hand-built/`**: profiles made by hand before the generator existed.
+- **`printer/`**: user printer presets. `MK4 MMU3 0.6 - toolchange temp wait` is the stock `Original Prusa MK4 MMU3 0.6 nozzle` plus a `toolchange_gcode` that waits (`M109 R`) for the incoming filament's temperature: before `T` when it is cooler (so HIPS isn't loaded into a 265 °C nozzle), after `T` otherwise (so PET-CF doesn't prime cold). PrusaSlicer's own wipe tower only sets temperatures with `M104` and never waits. Note that PrusaSlicer macros don't short-circuit `and`, so the `previous_extruder >= 0` guard has to be a nested `if`.
 - **`tools/slicetest.sh`**: run after syncing. It slices a test part with every profile on the single-extruder and MMU3 printers, and checks that PrusaSlicer actually used the requested presets. The CLI silently falls back to another preset when one fails to load, so this check matters.
 
 ### Lessons learned
