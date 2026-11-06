@@ -58,8 +58,8 @@ The profiles target the `MK4`, `MK4IS` and `MK4ISMMU3` printer models (plus MK3.
 | Siraya Tech PEBA Air | | | Foaming PEBA. 250 °C, extrusion multiplier 0.75 ("medium foam"); notes include Siraya's temp → hardness → flow table. |
 | YXPOLYER PC-CF | | ✓ | 270–275 °C, bed 105 °C. Glue stick on satin/textured PEI. |
 | Fused Materials PVA | ✓ | | Water-soluble support. **Pair with PLA only** on a single-nozzle MMU3. |
-| Elegoo PET-CF *(hand-built)* | ✓ | ✓ | Tuned for strength (280 °C, extrusion multiplier 1.03, low fan). Also MK4S variants. The 0.6 variants are tuned for MMU3 + HIPS soluble interface: 270 °C, 8 mm³/s, extrusion multiplier 1.03, retract 1.0 mm. |
-| Gizmo Dorks HIPS *(hand-built)* | ✓ | | Limonene-soluble support for PET-CF (load in MMU slot 5 for Prusa's SOLUBLE print profiles). 0.6 variants run at 245 °C, 25 °C below PET-CF, with a 2 s toolchange delay. |
+| Elegoo PET-CF *(hand-built)* | ✓ | ✓ | Tuned for strength (280 °C, extrusion multiplier 1.03, low fan). Also MK4S variants. The 0.6 variants are tuned for MMU3 + HIPS soluble interface: 270 °C, 8 mm³/s, extrusion multiplier 1.03, retract 1.0 mm, z-hop 0.4 mm. |
+| Gizmo Dorks HIPS *(hand-built)* | ✓ | | Limonene-soluble support for PET-CF (load in MMU slot 5 for Prusa's SOLUBLE print profiles). 0.6 variants run at 235 °C (35 °C below PET-CF) for cleaner MMU tips and less stringing, with 4 cooling moves, z-hop 0.4 mm, 0.1 mm restart extra and a 2 s toolchange delay. |
 | Prusament PLA / PLA Blend / PETG / PC Blend | ✓ | | One profile per color: thin children of the official presets with only color and price changed. |
 
 **MMU3:** flexible filaments and CF polycarbonate are excluded (`! single_extruder_multi_material`), following Prusa. Everything else, including CF PET and PVA, is allowed on the MMU3, which Prusa's generic presets for those materials don't do.
