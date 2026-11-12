@@ -7,7 +7,7 @@ Researched PrusaSlicer filament profiles for an **Original Prusa MK4 (Input Shap
 | `@HF0.4` | 0.4 high-flow |
 | `@MK4` | 0.4 standard |
 | `@MK4 0.6` | 0.6 standard |
-| `@HF0.6` | 0.6 high-flow (single extruder; no stock MK4 MMU3 HF0.6 printer) |
+| `@HF0.6` | 0.6 high-flow (single extruder, or MMU3 via the `MK4 MMU3 HF0.6` printer preset below) |
 
 Every profile builds on the closest official Prusa preset and only overrides what the manufacturer's data (or a documented judgment call) says should differ. All 141 profiles were slice-tested with the PrusaSlicer CLI.
 
@@ -83,6 +83,7 @@ The profiles target the `MK4`, `MK4IS` and `MK4ISMMU3` printer models (plus MK3.
   - Run `python gen.py` for a dry-run summary, or `python gen.py --write` to regenerate.
 - **`hand-built/`**: profiles made by hand before the generator existed.
 - **`printer/`**: user printer presets. `MK4 MMU3 0.6 - toolchange temp wait` is the stock `Original Prusa MK4 MMU3 0.6 nozzle` plus a `toolchange_gcode` that waits (`M109 R`) for the incoming filament's temperature: before `T` when it is cooler (so HIPS isn't loaded into a 270 °C nozzle), after `T` otherwise (so PET-CF doesn't prime cold). On the first layer (`layer_num <= 0`) it uses `first_layer_temperature`. PrusaSlicer's own wipe tower only sets temperatures with `M104` and never waits. Note that PrusaSlicer macros don't short-circuit `and`, so the `previous_extruder >= 0` guard has to be a nested `if`.
+  `MK4 MMU3 HF0.6` is the stock `Original Prusa MK4 MMU3 0.6 nozzle` with Prusa's high-flow deltas (`nozzle_high_flow`, `multimaterial_purging = 240`, as in their MMU3 HF0.4 printer), since Prusa ships no MMU3 HF0.6 printer. It keeps the stock tool-change G-code: with Elegoo PET-CF and Siraya Support PET both at 280 °C there's no temperature swing to wait for.
 - **`tools/slicetest.sh`**: run after syncing. It slices a test part with every profile on the single-extruder and MMU3 printers, and checks that PrusaSlicer actually used the requested presets. The CLI silently falls back to another preset when one fails to load, so this check matters.
 
 ### Lessons learned
