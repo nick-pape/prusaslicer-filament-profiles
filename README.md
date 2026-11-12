@@ -7,6 +7,7 @@ Researched PrusaSlicer filament profiles for an **Original Prusa MK4 (Input Shap
 | `@HF0.4` | 0.4 high-flow |
 | `@MK4` | 0.4 standard |
 | `@MK4 0.6` | 0.6 standard |
+| `@HF0.6` | 0.6 high-flow (single extruder; no stock MK4 MMU3 HF0.6 printer) |
 
 Every profile builds on the closest official Prusa preset and only overrides what the manufacturer's data (or a documented judgment call) says should differ. All 141 profiles were slice-tested with the PrusaSlicer CLI.
 
@@ -58,7 +59,8 @@ The profiles target the `MK4`, `MK4IS` and `MK4ISMMU3` printer models (plus MK3.
 | Siraya Tech PEBA Air | | | Foaming PEBA. 250 °C, extrusion multiplier 0.75 ("medium foam"); notes include Siraya's temp → hardness → flow table. |
 | YXPOLYER PC-CF | | ✓ | 270–275 °C, bed 105 °C. Glue stick on satin/textured PEI. |
 | Fused Materials PVA | ✓ | | Water-soluble support. **Pair with PLA only** on a single-nozzle MMU3. |
-| Elegoo PET-CF *(hand-built)* | ✓ | ✓ | Tuned for strength (280 °C, extrusion multiplier 1.03, low fan). Also MK4S variants. The 0.6 variants are tuned for MMU3 + HIPS soluble interface: 270 °C, 8 mm³/s, extrusion multiplier 1.03, retract 1.0 mm, z-hop 0.4 mm. `@HF0.6` (ObXidian HF 0.6) is the single-filament baseline: the original pre-MMU values (280 °C, 10 mm³/s, retract 0.8, z-hop 0.15) with Prusa's HF pressure advance; needs the MK4IS HF0.6 nozzle enabled in the Configuration Wizard. |
+| Siraya Tech Support PET Ivory | ✓ | | Breakaway (not soluble) zero-Z-gap support for PET/PET-CF. 280 °C and bed 100 °C to match Elegoo PET-CF, fan off. Notes carry Siraya's support settings (Z gap 0, XY 0.3–0.6 mm, 3–5 interface layers). Also `@HF0.6`. |
+| Elegoo PET-CF *(hand-built)* | ✓ | ✓ | Tuned for strength (280 °C, extrusion multiplier 1.03, low fan). Also MK4S variants. The 0.6 variants are tuned for MMU3 + HIPS soluble interface: 270 °C, 8 mm³/s, extrusion multiplier 1.03, retract 1.0 mm, z-hop 0.4 mm. `@HF0.6` (ObXidian HF 0.6) is the single-filament baseline: 280 °C (temp tower), Elegoo's flow 0.98, 8 mm³/s and fans, pressure advance 0.05; needs the MK4IS HF0.6 nozzle enabled in the Configuration Wizard. |
 | Gizmo Dorks HIPS *(hand-built)* | ✓ | | Limonene-soluble support for PET-CF (load in MMU slot 5 for Prusa's SOLUBLE print profiles). 0.6 variants run at 235 °C (35 °C below PET-CF) for cleaner MMU tips and less stringing, with 4 cooling moves, z-hop 0.4 mm, 0.1 mm restart extra and a 2 s toolchange delay. |
 | Prusament PLA / PLA Blend / PETG / PC Blend | ✓ | | One profile per color: thin children of the official presets with only color and price changed. |
 

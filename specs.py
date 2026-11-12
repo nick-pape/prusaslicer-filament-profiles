@@ -1,5 +1,5 @@
 # Filament profile specs (2026-10-15). Source of truth for gen.py.
-# variants: "HF0.4" -> "@HF0.4", "0.4" -> "@MK4", "0.6" -> "@MK4 0.6"
+# variants: "HF0.4" -> "@HF0.4", "0.4" -> "@MK4", "0.6" -> "@MK4 0.6", "HF0.6" -> "@HF0.6"
 # mmu: whether the profile may load on MMU3 printers.
 
 PLA_ELEGOO = {"HF0.4": "Elegoo PLA @HF0.4", "0.4": "Elegoo PLA @PG", "0.6": "Elegoo PLA @PG 0.6"}
@@ -155,6 +155,18 @@ MATERIALS = [
              "MMU3 (one nozzle): pair with PLA ONLY - PETG/ABS/PC temps char PVA (>220C).",
              "Extremely hygroscopic: dry ~55C overnight, print from dry box, store sealed.",
              "Dissolve in warm water (<=45C). Cost assumes $39.99 per 0.5kg spool - verify."]),
+ dict(name="Siraya Tech Support PET Ivory", vendor="Siraya Tech",
+      parents={"HF0.4": "Generic PETG @HF0.4", "0.4": "Generic PETG @PGIS", "0.6": "Generic PETG @PGIS 0.6", "HF0.6": "Generic PETG @HF0.6"}, mmu=True,
+      all=dict(filament_type="PET", filament_density=1.15, filament_colour="#EFE6D2", filament_soluble=0,
+               temperature=280, first_layer_temperature=280, bed_temperature=100, first_layer_bed_temperature=100,
+               min_fan_speed=0, max_fan_speed=0, bridge_fan_speed=0, enable_dynamic_fan_speeds=0, filament_max_volumetric_speed=10),
+      var={},
+      notes=["Siraya Tech Support PET Ivory: zero-Z-gap BREAKAWAY support (not soluble) for PET/PET-CF, ABS, ASA, PPS, TPU, PA12 (not PA6/PPA).",
+             "Listing: 270-300C, bed 80-100C, fan 0-60%, 30-120 mm/s. Siraya guide: 260-280C, bed 70-90C, fan OFF, retract 0.6-2mm. TDS: density 1.15, Tm 168C.",
+             "Set to 280C / bed 100C to MATCH Elegoo PET-CF (one bed temp, no toolchange temp swing). Fan off per Siraya guide.",
+             "Siraya support settings: top/bottom Z distance 0, XY 0.3-0.6mm, 3-5 dense interface layers, support infill 15-20%, 0-1 support walls.",
+             "Wipe/purge tower mandatory (heat-aged standby material). Bed: Siraya Grip or PVP glue stick. Remove only after the part is fully cool.",
+             "Hygroscopic: dry 80-100C x 4-6h, store <15% RH. Wet = oozing, bubbling, hard removal. Flow cap 10 is a guess - not tuned."]),
 ]
 
 # Prusament: thin per-color children of Prusa system presets (color + cost only).

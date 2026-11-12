@@ -55,6 +55,7 @@ VARIANTS = {
     "HF0.4": ("@HF0.4", f"{MK} and nozzle_diameter[0]==0.4 and nozzle_high_flow[0]"),
     "0.4": ("@MK4", f"{MK} and nozzle_diameter[0]==0.4 and ! nozzle_high_flow[0]"),
     "0.6": ("@MK4 0.6", f"{MK} and nozzle_diameter[0]==0.6 and ! nozzle_high_flow[0]"),
+    "HF0.6": ("@HF0.6", f"{MK} and nozzle_diameter[0]==0.6 and nozzle_high_flow[0]"),
 }
 
 def fmt(v):
