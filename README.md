@@ -9,7 +9,7 @@ Researched PrusaSlicer filament profiles for an **Original Prusa MK4 (Input Shap
 | `@MK4 0.6` | 0.6 standard |
 | `@HF0.6` | 0.6 high-flow (single extruder, or MMU3 via the `MK4 MMU3 HF0.6` printer preset below) |
 
-Every profile builds on the closest official Prusa preset and only overrides what the manufacturer's data (or a documented judgment call) says should differ. All 141 profiles were slice-tested with the PrusaSlicer CLI.
+Every profile builds on the closest official Prusa preset and only overrides what the manufacturer's data (or a documented judgment call) says should differ. All 144 profiles were slice-tested with the PrusaSlicer CLI.
 
 ## Install
 
@@ -43,6 +43,7 @@ The profiles target the `MK4`, `MK4IS` and `MK4ISMMU3` printer models (plus MK3.
 | FilaCube PLA 2 | ✓ | | 215 °C, bed 60 °C first layer then 50 °C, per FilaCube's guide. Pantone 159 C. |
 | 3DHoJor PLA | ✓ | | Generic PLA values are within spec. |
 | SUNLU PLA Glow | ✓ | ✓ | Phosphor filler; flow capped. |
+| Overture Rock PLA | ✓ | ✓ | Marble-powder stone finish (Sedimentary Rock, Desert Bluff gradient). Mildly abrasive per Overture; density 1.37; flow caps are judgment. |
 | RAMBERY Silk Rainbow PLA | ✓ | | Prusa silk preset; HF capped at 7 mm³/s. |
 | RAMBERY Matte Rainbow PLA | ✓ | | Behaves like standard PLA. |
 | CC3D Silk PLA | ✓ | | 215 °C max; flow 6/8 mm³/s. |
